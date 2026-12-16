@@ -1,0 +1,227 @@
+profil-mbm-20261201-182052-424156.zip
+SHA-256 6fe588d3224a63c647018507042da2d99c8aa03c779e653e019636ec96d7330b
+Révision 5e47b4bb3a8ff835c1718ed9683634e674bf41b0
+
+compteur.txt
+/sys/fs/resctrl/mon_data/mon_L3_00/mbm_total_bytes
+Filtre : filtre non exposé
+
+lecture-initiale.txt
+Unavailable
+
+bilan.txt
+Comparaison MBM non qualifiée : /sys/fs/resctrl/mon_data/mon_L3_00/mbm_total_bytes : lecture MBM indisponible ('Unavailable').
+
+etat-avant.txt
+2026-12-01T18:20:52.535540+01:00
+ADP0 type Mains
+ADP0 online 0
+BAT0 type Battery
+BAT0 status Discharging
+
+etat-apres.txt
+2026-12-01T18:20:53.559964+01:00
+ADP0 type Mains
+ADP0 online 0
+BAT0 type Battery
+BAT0 status Discharging
+
+Essais suivants sur l’ASUS TUF Gaming A16 FA617NT, Ryzen 7 7735HS
+Linux 6.14.0-29-generic, domaine mon_L3_00 du groupe racine, filtre non exposé.
+Les instantanés des deux sondes et des deux campagnes ci-dessous indiquent ADP0 online 1 avant et après.
+Toutes les archives citées sont dans build/ sur l’ASUS.
+
+Sondes courtes · make sonder-mbm PYTHON=.venv/bin/python
+Triade FP64 (192 Mio), un thread par cœur, CPU 0, 2 et 4.
+Recalcul depuis lectures.csv et triade.csv. Garder les lectures dont les deux
+horodatages appartiennent à la boucle certaine. Diviser la variation d’octets
+par le temps en ns entre les milieux de la première et de la dernière lecture
+donne le débit MBM en Go/s décimaux. Le débit utile porte sur la boucle entière.
+
+sonde-mbm-20261201-183317-058227.zip · révision f25424f3
+SHA-256 27e595584d2ae878bd130d3e559c1d18951cd27599bdda0484fc828e975ffec4
+384 pas · 28,094 Go utiles/s
+mbm_total_bytes   10/10 numériques   9 hausses sur 9    +66 579 344 704 octets   29,489 Go/s
+mbm_local_bytes   10/10 numériques   9 hausses sur 9    +66 579 413 632 octets   29,489 Go/s
+
+sonde-mbm-20261201-185348-472395.zip · révision b4f2180c
+SHA-256 b311d3353095b9af2a53f658afc0b7e38b334f443bce77e0ba38085ff267d9bf
+382 pas · 27,723 Go utiles/s
+mbm_total_bytes   11/11 numériques   10 hausses sur 10   +73 690 029 184 octets   29,396 Go/s
+mbm_local_bytes   11/11 numériques   10 hausses sur 10   +73 690 077 248 octets   29,396 Go/s
+
+Campagnes · make profil-mbm PYTHON=.venv/bin/python · révision b4f2180c
+profil-mbm-20261201-185336-288242.zip
+SHA-256 66960dbf7a1a648d28dca05f0933eedf3e09c7aa361fbae7dcd999f78cfaa0f0
+lecture-initiale.txt donne Unavailable. La seconde lecture, après une seconde d’attente, donne Unavailable.
+profil-mbm-20261201-185405-886581.zip
+SHA-256 7b7ae409d2d1560caa3d9642445a7a537b81c576faeee2f2fddc090b2eb9d444
+lecture-initiale.txt donne 29273397674168128. La lecture de contrôle suivante donne Unavailable.
+Dans les deux cas, bilan.txt identifie mbm_total_bytes. Arrêt avant calibration, aucun essai en charge.
+
+Contrôle ciblé au repos · .venv/bin/python · révision b4f2180c
+Sans solveur ni triade, lire mbm_total_bytes, attendre deux secondes, relire et répéter
+cinq fois. Horodater chaque lecture avec time.monotonic_ns() avant et après read_text().
+Reprendre le même protocole sous taskset -c 0 pour fixer le processus lecteur sur le CPU 0.
+repos-mbm-20261201-185441-716396.zip · affinité ordinaire
+SHA-256 5b6630dd6b31e440b9741d67890d7f90c736f107a8e8b12c3bb26e860bc61864
+Lectures numériques au début 5/5, à la fin 0/5. Les cinq fins donnent Unavailable.
+repos-mbm-cpu0-20261201-185527-581729.zip · affinité limitée au CPU 0
+SHA-256 c2d1ceaa97e63f7497438614900eeabea9261a05fa5eab78bbf7cebc1a319140
+Lectures numériques au début 4/5, à la fin 0/5. Les cinq fins donnent Unavailable.
+Chaque série donne 0/5 différences calculables. Le critère de fond sous 5 % du
+minimum en charge reste invérifiable. Les données individuelles des quatre contrôles
+(deux sondes, deux séries au repos) sont dans resultats/ryzen7735hs-lectures-mbm.csv.
+
+Contrôle après redémarrage et remontage · 2 décembre 2026 à 09 h 59
+repos-mbm-20261202-095934-251579.zip · révision b4f2180c
+SHA-256 3c5800898bd2875ce010ac8bd8d2fa821ab71c177b3d0508aacd3ac674cfe7a6
+Même ASUS et noyau, ADP0 online 1 avant et après, montage resctrl rw,relatime.
+Même protocole au repos avec .venv/bin/python, affinité ordinaire (CPU 0 à 15).
+Recalcul depuis lectures.csv du ZIP. Débuts numériques 5/5, fins numériques 0/5.
+Chaque lecture de fin vaut Unavailable. Zéro débit calculable sur cinq fenêtres de
+deux secondes. La médiane, l’étendue et le seuil de fond restent indéterminés.
+La campagne longue n’a pas été relancée. Les dix lectures sont conservées dans
+resultats/ryzen7735hs-lectures-mbm.csv avec le nom de l’archive.
+
+Comparaison avec témoin · ASUS sur secteur · 2 décembre 2026
+Contrôle sans solveur en trois phases : deux fenêtres sans témoin, cinq avec, deux sans.
+Boucle x86 PAUSE sur le CPU 0 en SCHED_IDLE pendant la phase avec témoin.
+controle-temoin-mbm-20261202-100426-070579.zip
+SHA-256 49e8b3413395e782971ac8cfe92641c3cb15587a25b9945f78ce20312edc3912
+Depuis lectures.csv : 0/2, 5/5 et 1/2 débits calculables. Avec le témoin,
+médiane 0,190 Go/s, étendue 0,160–0,230. Les réponses manquantes sont conservées.
+
+Campagnes avec témoin · make profil-mbm-temoin PYTHON=.venv/bin/python
+Base Git b4f2180c49c66e68af6a5fb88f948e81621d20a1 avec le mode --temoin ajouté localement.
+ASUS Ryzen 7 7735HS, g++ 13.3.0, domaine mon_L3_00, filtre non exposé,
+ADP0 online 1 aux deux instantanés de chaque campagne. Le témoin reste actif
+pour toutes les configurations, y compris les fenêtres de fond.
+profil-mbm-temoin-20261202-101143-821659.zip · première version, sans délai avant les témoins de fond
+SHA-256 430090a21fc31b187935a7ee84efaf5423ca71682b10e12510cdc5da82e3c9d8
+18 fenêtres dans les boucles. Fond maximal 1,997 Go/s, soit 7,07 % du minimum en charge.
+Campagne rejetée par le critère de 5 % et exclue des médianes publiées.
+
+profil-mbm-temoin-20261202-101423-683004.zip · attente fixée à cinq secondes avant chaque témoin de fond
+SHA-256 a79ddf76dea000f9362c97e7ef15ff9a7706e436172183758d7afcd4131b8c82
+Sources au lancement, SHA-256
+Makefile             42affb403003a44943d0fcd1393dbd78f131b4484845c4562e865e5f382d49b3
+profil_mbm.py        7e51009a353f651d5693efc6d0d13bb2adba514d149588753f4a1ef10e68e675
+src/veille_mbm.cpp   2b200fa808f259a28c83d8b8003d19bcc29e49cab413645d4717bde9df4402b4
+Depuis mesures.csv : 18/18 fenêtres incluses dans les boucles chaudes, incréments positifs.
+Différence d’octets divisée par l’intervalle entre les milieux des deux lectures en ns → Go/s.
+Pour le contrôle du fond on prend sa borne haute et la borne basse sous charge.
+Fond avant/après ≤ 0,940 / 0,878 Go/s (valeurs majorées au millième).
+Le minimum sous charge a pour borne inférieure 28,430817 Go/s (arrondi).
+Rapport maximal 3,30 %. Les 20 fenêtres brutes sont reproduites à l’identique
+dans resultats/ryzen7735hs-mbm-temoin.csv. Médianes et étendues dans README.md
+et à la page 8 du rapport. Les données décrivent le trafic MBM avec témoin.
+Exemple du premier essai Yee à trois cœurs : 58 122 637 376 octets sur
+2,0005067225 s donnent 29,05396 Go/s, première des trois valeurs de ce placement.
+
+Reproduction et contrôles sur secteur · ASUS Ryzen 7 7735HS · 2 décembre 2026
+Les archives sont dans build/. Les CSV dans resultats/ sont des copies exactes
+des mesures.csv respectifs. Les instantanés ADP0 avant/après donnent 1/1.
+Base Git b4f2180c ; le collecteur avec témoin provient des sources locales ci-dessus.
+
+profil-mbm-temoin-20261202-102446-289681.zip
+SHA-256 5ee7148ff6a7cd711f73627295f099ce1d911e757fe52b90c6a344d3b7476803
+Reproduction par make profil-mbm-temoin PYTHON=.venv/bin/python.
+18 fenêtres en charge et deux au fond. Le rapport le plus défavorable du fond
+au minimum en charge est de 0,74 %. Données : ryzen7735hs-mbm-reproduction.csv.
+
+controle-flux-mbm-20261202-103624-254680.zip
+SHA-256 ef6672e8cdb928037721df8dd2edbd51143c452048d48fdf193c1a0623cea239
+flux.cpp et sonder_flux.py dans le ZIP. Pour reproduire, extraire ces deux
+fichiers dans un dossier de travail, y compiler avec
+g++ -O3 -mavx2 -fopenmp -Wall -Wextra flux.cpp -o flux
+puis depuis la racine du clone, .venv/bin/python /chemin/sonder_flux.py.
+Nécessite le témoin compilé (make build/veille-mbm) et resctrl monté.
+Chaque passage lit ou écrit 100 663 296 octets par tableau, soit 77 309 411 328
+octets utiles par direction pour 768 passages. MBM encadre la boucle complète.
+Données : ryzen7735hs-mbm-flux.csv. La somme des octets applicatifs dépend du cas.
+
+energie-temoin-20261202-103854-458647.zip
+SHA-256 19765d138fe26b2ac3cd845f52dbe0ab145a7baf981347f08e9fb3e63aa3d053
+Extraire energie_temoin.py puis lancer .venv/bin/python /chemin/energie_temoin.py
+depuis le clone avec les exécutables build/maxwell3d et build/veille-mbm.
+Huit essais TM111 à trois cœurs (0,2,4), 438 pas, quatre paires d’ordre alterné.
+Recalcul depuis les huit fichiers perf-*.csv. Les compteurs ont tourné à 100 %,
+les huit fenêtres perf sont incluses dans le calcul et les sondes finales sont
+validées par le collecteur. Le rapport APERF/MPERF porte sur le CPU logique 0.
+La puissance porte sur le boîtier CPU. Données : ryzen7735hs-energie-temoin.csv.
+
+Contrôleurs DRAM via amd_df · 2 décembre au soir · ASUS sur secteur
+Linux 6.14, famille 19h modèle 44h, module amd_uncore chargé par Masten.
+diagnostic-pmu-20261202-232005-427437.zip : CPUID, version uProf, PMU avant
+chargement du module, sortie MAQAO pour les magasins non temporels, sources du test DF.
+catalogue-df-20261202-232736-850585.zip : mémoire configurée (udev/SMBIOS),
+descriptions et encodages locaux de perf, table mapfile.csv et data-fabric.json
+du noyau v6.14, script de recalcul des résultats agrégés.
+
+controle-df-20261202-232050-781331.zip : huit sélecteurs de canal à masque 0x38,
+par groupes de quatre avec perf stat sur CPU 0. Un essai par charge et groupe.
+Canaux 0–3 actifs sous lecture, écriture et copie. Canaux 4–7 nuls dans les
+quatre fenêtres testées (y compris le fond). Le comptage couvre ici l’ensemble du
+processus. Données et commandes dans cette archive ; compteurs dans ryzen7735hs-df-controle.csv.
+
+profil-df-20261202-232402-396332.zip
+SHA-256 3b6fb9dcf7fa33e4dbc823fea287dbc71c34f14b97017139b512875c36a8b132
+Quatre compteurs comptés ensemble et en continu par perf_event_open, portés
+par le CPU 0, portée globale. La fenêtre encadre directement la boucle pour les
+trois contrôles synthétiques ; elle est strictement intérieure aux pas pour les
+deux applications. Cf. protocole.txt, sources C++ et Python dans le ZIP.
+Base Git b4f2180c ; le collecteur DF expérimental est archivé dans sa version exécutée.
+Les 31 lignes de mesures.csv sont reproduites dans resultats/ryzen7735hs-df.csv.
+Aucune soustraction de fond. Les pourcentages utilisent le débit théorique des
+deux modules DDR5-4800 (76,8 Go/s) et le meilleur flux testé (54,52 Go/s) comme
+deux dénominateurs distincts. Aucune hypothèse de correspondance DIMM/indice DF.
+
+Composition du trafic DF · 2 décembre au soir · ASUS sur secteur
+controle-masques-df-20261202-232651-603585.zip
+SHA-256 103d683052cbb66d3c5552288cb40834d14d9f901c16df259713f2a7425dc49d
+72 fenêtres, six charges (dont fond), trois répétitions sur chacun des canaux
+0 à 3. Pour chaque fenêtre, m08, m10, m20 et m38 sont comptés simultanément
+sur le canal indiqué. Part en % = 100 × mXX / m38. Les douze fenêtres de
+lecture seule donnent une part médiane de 94,51 % pour 0x20 (92,64–96,23 %).
+En écriture seule non temporelle, 0x08 donne 96,94 % (94,33–97,46 %).
+Les 72 lignes de mesures.csv sont reproduites dans ryzen7735hs-df-masques.csv.
+
+Comparaison Yee et noyau à trois lectures et une écriture · 3 décembre · ASUS sur batterie
+melange-df-batterie-20261203-151824-898077.zip
+SHA-256 1f9534159d4ef291310243aebe81c412b8fe1effa8c1fbf4626a7acdd17c4b00
+SHA-256 du solveur 279221d8597153fb4244660d80b07d4625c11bca7cb348056e2c57962ae02356
+Les 37 lignes de mesures.csv sont reproduites dans ryzen7735hs-df-melange-batterie.csv.
+SHA-256 du CSV 5f0df0c54cf23986e80899a129eaffb5a907cf0226ed3a6960386e2c012f273c
+TM111 en FP64, 144 × 72 × 192 cellules, 548 pas. Référence AVX2, quatre
+tableaux de 96 Mio, 576 passages mesurés. CPU 0, 2 et 4. Batterie 86 à 82 %,
+profil de plateforme, gouverneur CPU et EPP performance. Le fichier conditions.txt
+archive la configuration initiale et le mode de l’écran (165,01 Hz).
+Quatre paires de débit total et trois paires par canal pour les sous-masques,
+avec ordre des charges alterné. Cinq fenêtres complémentaires mesurent le fond.
+Dans canal=total, c0 à c3 sont les quatre canaux au masque 0x38.
+Dans canal=0 à 3, c0 à c3 sont les quatre masques 0x08, 0x10, 0x20 et 0x38.
+Les 32 fenêtres sous charge sont incluses dans les boucles et actif_ns égale
+execute_ns dans les 37 fenêtres. Les quatre rapports de débit par paire vont
+de 93,5 à 95,8 %. Le rapport des médianes de trafic total vaut 94,8 %.
+Sources C++ et Python exécutées, conditions et compilation dans l’archive.
+
+ASUS sur secteur · 4 décembre 2026 · révision 182bac8 · profil performance
+concurrence-df-finale-20261204-141756-738571.zip
+SHA-256 6d845169e96ea1ba0369690b4b3c485e45a894eab1e0306e38686cc7bc228651
+31 fenêtres sur cinq blocs (six fonds). Les CSV perf donnent les quatre
+canaux au masque 0x38, APERF/MPERF et les compteurs des huit CPU logiques.
+ryzen7735hs-concurrence-df-finale.csv est la copie de mesures.csv.
+melange-df-secteur-20261204-142053-829198.zip
+SHA-256 ff09379c662aba3a1f91be44cd19a05d175f9fc3e37f05c4f49bb6d1548d7837
+37 fenêtres sur trois cœurs (quatre paires de totaux, trois paires par canal,
+cinq fonds). ryzen7735hs-df-melange-secteur.csv est la copie de mesures.csv.
+profil-ibs-yee-20261204-142609-629906.zip
+SHA-256 d7fd1c41b5558f5c1e9708edb4839956dc565fc2fc32a6a5f7c91ba7c5450416
+Neuf profils, dont trois pour chaque condition. L’archive contient les
+chargements classés RAM dans les six boucles, les journaux, les statistiques
+et les sources du profil. ryzen7735hs-ibs-latences.csv est la copie de
+mesures.csv. ryzen7735hs-ibs-echantillons.csv.gz réunit les 66 922 lignes
+des neuf fichiers de lectures RAM avec leur bloc et leur condition.
+ryzen7735hs-protocoles-df-ibs.zip réunit les sources et protocoles des deux
+dernières archives. La cible make concurrence-df reproduit la première.
