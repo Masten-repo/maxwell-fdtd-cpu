@@ -40,8 +40,8 @@ Le chronomètre C++ couvre uniquement la boucle de Yee. Python fournit une réf�
 
 ## Lire et reconstruire le rapport
 
-Les pages 3 à 4 présentent le modèle et sa validation. Les pages 5 à 10 exposent la plateforme, les optimisations, le Roofline et le profil de cycles. Les annexes des pages 11 à 21 documentent les expériences antérieures. La page 22 précise les contrôles prévus sur GPU. Cette édition du dépôt couvre la version CPU.
+La pagination commence à la table des matières. Les pages 2 à 3 présentent la physique et la validation numérique. Les pages 4 à 9 détaillent le protocole, les optimisations, le modèle Roofline et les profils de cycles. Les pages 10 à 20 rassemblent les études complémentaires sur le noyau initial. Les perspectives GPU figurent en page 21 et la bibliographie en page 22.
 
-`make rapport` génère les figures depuis les données et compile [le source Typst](rapport/fiche.typ). La mise en page a été vérifiée avec Typst 0.15.1, Noto Sans, Noto Sans Display et DejaVu Sans. Libertinus Serif est fournie avec Typst. Le [logo institutionnel](https://ens-paris-saclay.fr/sites/default/files/ENSPS_UPSAY_logo_couleur_2.png) provient de l’[ENS Paris-Saclay](https://ens-paris-saclay.fr/). La surface en couverture est calculée à partir du mode TE₁₀₁.
+`make rapport` génère les figures depuis les données et compile [le source Typst](rapport/fiche.typ) avec sa [bibliographie](rapport/references.bib). La mise en page a été vérifiée avec Typst 0.15.1 et New Computer Modern. Le [logo institutionnel](https://ens-paris-saclay.fr/sites/default/files/ENSPS_UPSAY_logo_couleur_2.png) provient de l’[ENS Paris-Saclay](https://ens-paris-saclay.fr/).
 
 `make clean` retire les exécutables, les figures intermédiaires et les caches Python. Les mesures locales dans `build/`, les données de référence dans `resultats/` et le PDF sont conservés.

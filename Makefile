@@ -68,7 +68,7 @@ sonder-mbm: build/triade
 # Les archives et les mesures locales partagent build/ avec les exécutables.
 .PHONY: clean
 clean:
-	$(RM) rapport/cavite.svg rapport/sonde.svg rapport/tm111.svg rapport/mode-te101.svg
+	$(RM) rapport/cavite.svg rapport/sonde.svg rapport/tm111.svg
 	$(RM) rapport/debit-ryzen.svg rapport/remplissages-ryzen.svg rapport/ibs-ryzen.svg
 	$(RM) rapport/placement-ryzen.svg rapport/placement-lignes-ryzen.svg rapport/roofline-ryzen.svg rapport/hotspots-ryzen.svg
 	$(RM) build/maxwell3d build/verifier-invariants build/triade build/veille-mbm
