@@ -8,14 +8,20 @@ Quelles fréquences une cavité métallique peut-elle entretenir, et quel est le
 
 ## Résultat principal
 
-À quatre cœurs physiques, le regroupement des calculs par ligne augmente le débit médian de **26,1 %** et réduit le trafic global par cellule de **22,1 %**. Le calcul conserve six tableaux de champs en double précision. Le noyau traite les trois composantes magnétiques d’une ligne avant de passer à la suivante. Il procède de même pour les composantes électriques après synchronisation.
+Sur quatre cœurs du Ryzen 7 7735HS, le parcours par lignes augmente le débit de **26,1 %** et réduit le trafic mémoire global par cellule de **22,1 %** en médiane sur six paires d’essais.
+
+![Roofline du mode TM₁₁₁ en double précision. Le parcours par lignes atteint 7,40 GFLOP/s contre 5,87 pour les six parcours et réalise davantage d’opérations par octet transféré.](rapport/roofline.png)
+
+*À gauche, les plafonds de calcul et de bande passante mesurés sur les quatre cœurs. À droite, chaque point représente un essai du solveur. La droite en pointillés utilise la bande passante mesurée avec trois lectures pour une écriture.*
 
 | TM₁₁₁ sur 144 × 72 × 192 cellules | Six parcours | Parcours par lignes |
 | --- | ---: | ---: |
 | Performance utile (GFLOP/s) | 5,87 (5,71–5,98) | 7,40 (7,13–7,50) |
 | Intensité (FLOP/octet Data Fabric) | 0,139 (0,134–0,141) | 0,179 (0,173–0,181) |
 
-Sur l’ASUS Ryzen 7 7735HS, les deux variantes utilisent les CPU logiques 0, 2, 4 et 6. Chaque essai comprend cinq pas de chauffe et 296 pas chronométrés. Les valeurs sont les médianes et les étendues de six blocs appariés. Le gain de débit varie de 21,5 à 29,0 % et la baisse du trafic de 19,8 à 24,8 %. Le compteur Data Fabric inclut le trafic de fond. [Mesures individuelles](resultats/ryzen7735hs-roofline.csv) · [Journaux bruts](resultats/ryzen7735hs-bilan-cpu.zip)
+Les deux variantes conservent six tableaux de champs en double précision. Au lieu de parcourir tout le volume pour chaque composante, le noyau regroupe les trois composantes magnétiques d’une même ligne. Après synchronisation, il fait de même pour les composantes électriques.
+
+Sur l’ASUS, les deux variantes utilisent les CPU logiques 0, 2, 4 et 6. Chaque essai comprend cinq pas de chauffe et 296 pas chronométrés. Les valeurs sont les médianes et les étendues de six blocs appariés. Le gain de débit varie de 21,5 à 29,0 % et la baisse du trafic de 19,8 à 24,8 %. Le compteur Data Fabric inclut le trafic de fond. [Mesures individuelles](resultats/ryzen7735hs-roofline.csv) · [Journaux bruts](resultats/ryzen7735hs-bilan-cpu.zip)
 
 ## Compiler et vérifier sous Linux
 
@@ -42,6 +48,6 @@ Le chronomètre C++ couvre uniquement la boucle de Yee. Python fournit une réf�
 
 La pagination commence à la table des matières. Les pages 2 à 3 présentent la physique et la validation numérique. Les pages 4 à 9 détaillent le protocole, les optimisations, le modèle Roofline et les profils de cycles. Les pages 10 à 20 rassemblent les études complémentaires sur le noyau initial. Les perspectives GPU figurent en page 21 et la bibliographie en page 22.
 
-`make rapport` génère les figures depuis les données et compile [le source Typst](rapport/fiche.typ) avec sa [bibliographie](rapport/references.bib).
+`make figures` régénère les figures du rapport et le Roofline de cette page à partir des données du dépôt. `make rapport` génère les figures puis compile [le source Typst](rapport/fiche.typ) avec sa [bibliographie](rapport/references.bib).
 
 `make clean` retire les exécutables, les figures intermédiaires et les caches Python. Les mesures locales dans `build/`, les données de référence dans `resultats/` et le PDF sont conservés.

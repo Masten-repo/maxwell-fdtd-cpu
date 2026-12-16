@@ -224,6 +224,7 @@ for ax, zoom in zip(axes, [False, True]):
         ax.text(9,220,f"{calcul:.0f} GFLOP/s",color=ink,fontsize=7)
 fig.tight_layout()
 fig.savefig(Path(__file__).with_name("roofline-ryzen.svg"),format="svg",bbox_inches="tight",pad_inches=0.055)
+fig.savefig(Path(__file__).with_name("roofline.png"), dpi=240, facecolor="white", bbox_inches="tight", pad_inches=0.16)
 plt.close(fig)
 
 with (donnees / "ryzen7735hs-hotspots.csv").open(newline="") as entree:
