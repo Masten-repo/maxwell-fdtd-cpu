@@ -14,6 +14,7 @@ class RapportsPcm(unittest.TestCase):
             return lire_debits([fichier])
 
     def test_colonne_systeme_dans_rapport_transpose(self):
+        """Retenir le total système et rejeter deux rapports concaténés."""
         csv = ("Metric,Package-0,System (Aggregated)\n"
                "Total Mem RdBw (GB/s),12,19\nTotal Mem WrBw (GB/s),5,7\n")
         self.assertEqual(self.lire(csv), (19, 7))

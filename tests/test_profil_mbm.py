@@ -30,6 +30,7 @@ class ProfilMbm(unittest.TestCase):
                 configuration(racine)
 
     def test_disponibilite_par_compteur_dans_la_boucle(self):
+        """Seules les lectures entièrement comprises dans la triade comptent."""
         def point(nom, t, valeur, phase="triade"):
             return dict(compteur=nom, phase=phase, debut_ns=t, fin_ns=t+1, lecture=valeur)
 
