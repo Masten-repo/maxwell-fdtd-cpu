@@ -23,6 +23,8 @@ unzip -p "$archive" toits.csv | cmp - resultats/ryzen7735hs-roofline.csv
 unzip -p "$archive" composantes.csv | cmp - resultats/ryzen7735hs-hotspots.csv
 ```
 
+Les fichiers [Roofline](ryzen7735hs-roofline.csv) et [profils de cycles](ryzen7735hs-hotspots.csv) proviennent de deux séries distinctes. Les numéros de bloc permettent d’apparier les essais au sein d’une série. Ils ne permettent pas de joindre les deux fichiers essai par essai.
+
 Pour chaque bloc de `toits.csv`, associer les lignes `ancien` et `lignes`. Le gain de débit à travail constant vaut `100 × (t_ancien / t_lignes − 1)`. La baisse des octets par cellule vaut `100 × (1 − Q_lignes / Q_ancien)`, avec `Q = octets_DF`. Calculer ensuite la médiane, le minimum et le maximum des six résultats. Les quatre canaux Data Fabric couvrent la machine entière.
 
 Pour les hotspots, `perf record` échantillonne les cycles utilisateur pendant 592 pas. Le tableau `composantes.csv` exprime la part des échantillons de chaque boucle. Les temps muraux des deux demi-pas, synchronisations comprises, se trouvent dans `chronos.csv`. Les charges échantillonnées par AMD IBS dans la section 4.11 concernent le noyau historique.
