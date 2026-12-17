@@ -45,6 +45,7 @@ def mesurer(nx, threads, pas):
     if not math.isfinite(secondes) or secondes <= 0:
         raise RuntimeError("Durée invalide. Augmenter le nombre de pas.")
     _, _, phase, amplitude = references_modales("TM111", nx)
+    # La sonde suit aussi les pas de chauffe, exclus du débit chronométré.
     pas_total = pas + int(ligne["echauffement"])
     attendu = amplitude * math.cos(phase * pas_total)
     if not math.isclose(float(ligne["sonde_finale"]), attendu, rel_tol=0, abs_tol=3e-10):

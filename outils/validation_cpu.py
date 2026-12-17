@@ -17,6 +17,11 @@ from profil_cpu import BUILD, RACINE, commande, instantane, relever_machine
 
 
 def verifier_physique(dossier, cpus):
+    """Vérifier les traces et les invariants sur un cœur puis sur quatre au maximum.
+
+    Avec --physique-seule, dossier vaut None et les contrôles restent
+    indépendants de la collecte des compteurs matériels.
+    """
     for n in sorted({1, min(4, len(cpus))}):
         env, affinite = placement(cpus[:n])
         for nom, args in (("convergence", [sys.executable, str(RACINE / "outils/verifier_3d.py")]),
