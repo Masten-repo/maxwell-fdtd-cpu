@@ -1,4 +1,8 @@
-"""Créer les figures de validation et de débit CPU pour la fiche."""
+"""Figures du rapport de validation numérique et de performance CPU.
+
+La cible make figures lit les mesures de resultats/ et de resultats/annexes/.
+Le même tracé Roofline est exporté en SVG pour Typst et en PNG pour GitHub.
+"""
 import csv
 from itertools import product
 from pathlib import Path
