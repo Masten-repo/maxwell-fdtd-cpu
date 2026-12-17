@@ -4,6 +4,7 @@ OPENMP ?= -fopenmp
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 TYPST ?= typst
 
+# La cible par défaut compile uniquement le solveur C++17/OpenMP.
 build/maxwell3d: src/maxwell3d.cpp src/yee_cpu.hpp src/cavite.hpp src/profil_linux.hpp
 	mkdir -p build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(OPENMP) $< -o $@ $(LDFLAGS) $(LDLIBS)
@@ -12,6 +13,8 @@ build/maxwell3d: src/maxwell3d.cpp src/yee_cpu.hpp src/cavite.hpp src/profil_lin
 verifier-3d: build/maxwell3d
 	OMP_NUM_THREADS=$${OMP_NUM_THREADS:-2} $(PYTHON) outils/verifier_3d.py
 
+# test-cpu fonctionne sans compteurs matériels. valider-cpu lance aussi
+# les mesures de placement et le diagnostic mémoire de la machine.
 .PHONY: test-cpu
 test-cpu: build/maxwell3d build/verifier-invariants
 	PYTHONPATH=outils $(PYTHON) -B -m unittest discover -s tests
@@ -77,6 +80,8 @@ clean:
 		if test -d "$$d"; then rmdir --ignore-fail-on-non-empty "$$d"; fi; \
 	done
 
+# Les figures utilisent les données archivées dans resultats/.
+# Seule la construction du PDF requiert Typst.
 .PHONY: figures rapport
 figures:
 	$(PYTHON) rapport/schema.py

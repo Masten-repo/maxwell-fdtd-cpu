@@ -1,2 +1,4 @@
+# NumPy fournit la référence TE101 et les contrôles numériques.
 numpy>=1.24,<3
+# Matplotlib produit les figures du rapport et du README.
 matplotlib>=3.6,<4
