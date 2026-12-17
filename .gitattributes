@@ -1,3 +1,4 @@
+# Conserver les rapports, archives et figures sans conversion de fin de ligne.
 *.pdf binary
 *.zip binary
 *.gz binary

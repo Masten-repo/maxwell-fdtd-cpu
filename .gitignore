@@ -1,4 +1,7 @@
+# Environnement Python, exécutables et mesures propres à la machine.
 .venv/
 __pycache__/
 build/
+
+# Le rapport utilise les SVG intermédiaires. Le README utilise le PNG versionné.
 rapport/*.svg
