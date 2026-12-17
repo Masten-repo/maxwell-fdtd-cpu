@@ -2,7 +2,7 @@
 
 **Masten OUNNAS** · ENS Paris-Saclay · M2 Modélisation et Simulation avec le Calcul Haute Performance
 
-[Lire le rapport scientifique (PDF)](rapport/fiche.pdf) · [Noyau C++17/OpenMP](src/yee_cpu.hpp) · [Données et reproduction](resultats/README.md)
+[Lire le rapport scientifique (PDF)](rapport/fiche.pdf) · [Guide du solveur](src/) · [Noyau C++17/OpenMP](src/yee_cpu.hpp) · [Données et reproduction](resultats/README.md)
 
 Quelles fréquences une cavité métallique peut-elle entretenir, et quel est le coût d’un pas de simulation en trois dimensions ? Ce projet utilise les fréquences connues d’une cavité rectangulaire pour valider un solveur de Maxwell par différences finies dans le domaine temporel (FDTD). Il étudie ensuite l’effet du parcours des champs et du placement des threads sur un processeur multicœur.
 
@@ -33,7 +33,7 @@ python3 -m venv .venv
 make test-cpu
 ```
 
-La commande compile les exécutables, lance les tests unitaires et contrôle TE₁₀₁ et TM₁₁₁ sur trois maillages à un puis jusqu’à quatre cœurs physiques. Elle vérifie les sondes, l’ordre de convergence, les parois conductrices, les divergences et l’énergie discrète. Ces contrôles fonctionnent sans accès aux compteurs AMD.
+La commande compile les exécutables, lance les [tests unitaires des diagnostics mémoire](tests/) et vérifie les [modes TE₁₀₁ et TM₁₁₁](outils/validation_cpu.py) sur trois maillages à un puis jusqu’à quatre cœurs physiques. Elle vérifie les sondes, l’ordre de convergence, les parois conductrices, les divergences et l’énergie discrète. Ces contrôles fonctionnent sans accès aux compteurs AMD.
 
 Pour obtenir un signal ou chronométrer une série locale après compilation, utiliser par exemple les commandes suivantes.
 
@@ -42,7 +42,7 @@ OMP_NUM_THREADS=1 ./build/maxwell3d TM111 24 > build/sonde.csv
 make bench-cpu MESURES="--nx 144 --threads 1 2 4 --pas 296 --repetitions 6"
 ```
 
-Le chronomètre C++ couvre uniquement la boucle de Yee. Python fournit une référence indépendante en 2D pour TE₁₀₁, orchestre les essais et produit les figures. Le benchmark local mesure la version courante. Le [protocole des campagnes appariées](resultats/README.md) explique comment vérifier la comparaison historique.
+Le chronomètre C++ couvre uniquement la boucle de Yee. Python fournit une référence indépendante en 2D pour TE₁₀₁, orchestre les essais et produit les figures. Le [benchmark local](outils/bench_cpu.py) mesure la version courante et enregistre chaque essai dans `build/bench-cpu-*.csv`. Le [protocole des campagnes appariées](resultats/README.md) explique comment vérifier la comparaison historique.
 
 ## Lire et reconstruire le rapport
 
